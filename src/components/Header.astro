@@ -1,0 +1,293 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { company, nav } from '../data/site';
+import { categories } from '../data/catalog';
+import { positionsLabel } from '../lib/plural';
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) => pathname === href || pathname.startsWith(href);
+const mainNav = nav.filter((n) => n.href !== '/services/');
+const phone = company.phones[0];
+const mobilePhones = company.phones.slice(1);
+---
+
+<header class="sticky top-0 z-50 bg-coal text-white shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]">
+  <!-- Верхняя строка -->
+  <div class="hidden border-b border-white/10 bg-ink/70 text-xs text-white/60 md:block">
+    <div class="wrap flex h-9 items-center justify-between gap-6">
+      <a
+        href="/feedback/"
+        class="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+      >
+        <Icon name="pin" class="h-3.5 w-3.5 text-accent" />
+        <span>{company.address.officeShort}</span>
+      </a>
+      <div class="flex items-center gap-5">
+        <span class="inline-flex items-center gap-1.5">
+          <Icon name="truck" class="h-3.5 w-3.5 text-accent" />
+          Доставка по всей России
+        </span>
+        <a
+          href={company.emails[0].href}
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+        >
+          <Icon name="mail" class="h-3.5 w-3.5 text-accent" />
+          {company.emails[0].display}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Основная строка -->
+  <div class="wrap flex items-center justify-between gap-4 py-3.5 lg:py-4">
+    <Logo />
+
+    <div class="ml-auto hidden items-center gap-6 lg:flex">
+      <div class="flex flex-col items-end">
+        <span class="text-[0.68rem] uppercase tracking-[0.16em] text-white/45"
+          >Приёмная, многоканальный</span
+        >
+        <a
+          href={phone.href}
+          class="font-display text-[1.35rem] font-semibold tracking-wide text-white transition-colors hover:text-accent"
+          >{phone.display}</a
+        >
+      </div>
+      <div class="hidden flex-col items-end border-l border-white/10 pl-6 xl:flex">
+        <span class="text-[0.68rem] uppercase tracking-[0.16em] text-white/45">Мобильный</span>
+        <a
+          href={mobilePhones[0].href}
+          class="font-display text-[1.1rem] font-medium tracking-wide text-white/90 transition-colors hover:text-accent"
+          >{mobilePhones[0].display}</a
+        >
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" data-open-callback>
+        <Icon name="phone" class="h-4 w-4" />
+        Заказать звонок
+      </button>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+      <a
+        href={phone.href}
+        class="hidden h-11 w-11 items-center justify-center rounded-md border border-white/15 text-accent transition-colors hover:border-accent sm:inline-flex"
+        aria-label={`Позвонить: ${phone.display}`}
+      >
+        <Icon name="phone" class="h-5 w-5" />
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 text-white transition-colors hover:border-accent"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" class="h-6 w-6" id="icon-open" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Навигация (десктоп) -->
+  <div class="hidden border-t border-white/10 bg-ink/50 lg:block">
+    <div class="wrap flex h-12 items-center gap-1">
+      <div class="relative">
+        <button
+          type="button"
+          id="catalog-btn"
+          class="inline-flex h-12 items-center gap-2 bg-accent px-5 font-display text-sm font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-[#f26100]"
+          aria-expanded="false"
+          aria-controls="catalog-menu"
+        >
+          <Icon name="menu" class="h-4 w-4" />
+          Каталог товаров
+          <Icon name="chevron" class="h-4 w-4" />
+        </button>
+        <div
+          id="catalog-menu"
+          class="absolute left-0 top-full z-50 w-[42rem] rounded-b-xl border border-line bg-white p-2.5 text-ink shadow-2xl"
+          hidden
+        >
+          <div class="grid grid-cols-2 gap-0.5">
+            {
+              categories.map((c) => (
+                <a
+                  href={`/services/${c.slug}/`}
+                  class="group flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-mist"
+                >
+                  <span>
+                    <span class="block text-sm font-semibold text-ink group-hover:text-accent-dark">
+                      {c.shortName}
+                    </span>
+                    <span class="mt-0.5 block text-xs text-steel">{positionsLabel(c.products.length)}</span>
+                  </span>
+                  <Icon
+                    name="arrow-up-right"
+                    class="mt-0.5 h-4 w-4 shrink-0 text-steel transition-colors group-hover:text-accent"
+                  />
+                </a>
+              ))
+            }
+          </div>
+          <a
+            href="/services/"
+            class="mt-1.5 flex items-center justify-between rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-coal-2"
+          >
+            Весь каталог оборудования
+            <Icon name="arrow" class="h-4 w-4 text-accent" />
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Основная навигация" class="ml-2 flex items-center">
+        {
+          mainNav.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'inline-flex h-12 items-center px-4 font-display text-sm font-medium uppercase tracking-[0.06em] transition-colors',
+                isActive(item.href) ? 'text-accent' : 'text-white/80 hover:text-white',
+              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <span class="ml-auto inline-flex items-center gap-2 text-xs text-white/50">
+        <Icon name="shield" class="h-4 w-4 text-accent" />
+        Гарантия и качество
+      </span>
+    </div>
+  </div>
+
+  <!-- Мобильное меню -->
+  <div id="mobile-menu" class="border-t border-white/10 bg-coal lg:hidden" hidden>
+    <div class="wrap max-h-[calc(100dvh-5rem)] space-y-6 overflow-y-auto py-5">
+      <div>
+        <p class="mb-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          Каталог товаров
+        </p>
+        <ul class="divide-y divide-white/10 rounded-xl bg-white/[0.04]">
+          {
+            categories.map((c) => (
+              <li>
+                <a
+                  href={`/services/${c.slug}/`}
+                  class="flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-white/90 transition-colors hover:text-accent"
+                >
+                  <span>{c.shortName}</span>
+                  <span class="shrink-0 text-xs text-white/40">{c.products.length}</span>
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/services/"
+              class="flex items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-accent"
+            >
+              Весь каталог
+              <Icon name="arrow" class="h-4 w-4" />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav aria-label="Мобильная навигация" class="grid grid-cols-2 gap-x-4 gap-y-1">
+        {
+          mainNav.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-md px-2 py-2 text-sm font-medium transition-colors',
+                isActive(item.href) ? 'text-accent' : 'text-white/80 hover:text-white',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="space-y-2 rounded-xl bg-white/[0.04] p-4">
+        {
+          company.phones.map((p) => (
+            <a href={p.href} class="block">
+              <span class="block text-[0.68rem] uppercase tracking-[0.14em] text-white/40">
+                {p.label}
+              </span>
+              <span class="font-display text-xl font-semibold tracking-wide text-white">
+                {p.display}
+              </span>
+            </a>
+          ))
+        }
+        <p class="pt-1 text-xs leading-relaxed text-white/50">{company.address.officeShort}</p>
+      </div>
+
+      <button type="button" class="btn btn-primary w-full" data-open-callback>
+        <Icon name="phone" class="h-4 w-4" />
+        Заказать звонок
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const catalogBtn = document.getElementById('catalog-btn');
+  const catalogMenu = document.getElementById('catalog-menu');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  function closeCatalog() {
+    if (!catalogMenu || !catalogBtn) return;
+    catalogMenu.hidden = true;
+    catalogBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeMobile() {
+    if (!mobileMenu || !mobileBtn) return;
+    mobileMenu.hidden = true;
+    mobileBtn.setAttribute('aria-expanded', 'false');
+    mobileBtn.setAttribute('aria-label', 'Открыть меню');
+    mobileBtn.innerHTML =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+  }
+
+  catalogBtn?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (!catalogMenu) return;
+    const willOpen = catalogMenu.hidden;
+    catalogMenu.hidden = !willOpen;
+    catalogBtn.setAttribute('aria-expanded', String(willOpen));
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (catalogMenu && !catalogMenu.hidden && !catalogMenu.contains(target) && !catalogBtn?.contains(target)) {
+      closeCatalog();
+    }
+  });
+
+  mobileBtn?.addEventListener('click', () => {
+    if (!mobileMenu) return;
+    const willOpen = mobileMenu.hidden;
+    mobileMenu.hidden = !willOpen;
+    mobileBtn.setAttribute('aria-expanded', String(willOpen));
+    mobileBtn.setAttribute('aria-label', willOpen ? 'Закрыть меню' : 'Открыть меню');
+    mobileBtn.innerHTML = willOpen
+      ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+      : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeCatalog();
+      closeMobile();
+    }
+  });
+</script>

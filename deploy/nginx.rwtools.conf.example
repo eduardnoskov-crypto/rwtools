@@ -1,0 +1,112 @@
+# ============================================================================
+# Пример конфигурации nginx для статического сайта rwtools.ru
+# Сборка Astro копируется в /var/www/rwtools/dist (npm run build).
+# Сертификаты Let's Encrypt: /etc/letsencrypt/live/rwtools.ru/
+# ============================================================================
+
+# HTTP → HTTPS (все варианты хоста)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name rwtools.ru www.rwtools.ru;
+    return 301 https://rwtools.ru$request_uri;
+}
+
+# www → без www
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name www.rwtools.ru;
+
+    ssl_certificate     /etc/letsencrypt/live/rwtools.ru/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/rwtools.ru/privkey.pem;
+
+    return 301 https://rwtools.ru$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name rwtools.ru;
+
+    root /var/www/rwtools/dist;
+    index index.html;
+    charset utf-8;
+
+    ssl_certificate     /etc/letsencrypt/live/rwtools.ru/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/rwtools.ru/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+
+    # Безопасные заголовки
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Сжатие
+    gzip on;
+    gzip_vary on;
+    gzip_comp_level 6;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css text/xml application/xml application/json
+               application/javascript image/svg+xml application/manifest+json;
+
+    # ------------------------------------------------------------------------
+    # 301-редиректы со старых дублей и неиспользуемых разделов сайта
+    # ------------------------------------------------------------------------
+    location = /about/novosti/          { return 301 /news/; }
+    location = /about/otzyvy/           { return 301 /reviews/; }
+    location = /about/vopros-otvet/     { return 301 /faq/; }
+    location = /kompani/                { return 301 /about/; }
+    location = /kompani/novost/         { return 301 /news/; }
+    location = /kompani/voprosot/       { return 301 /faq/; }
+    location = /kontakt/                { return 301 /feedback/; }
+    location = /kontakt/mestopolozheni/ { return 301 /feedback/; }
+    location = /kontakt/vinternete/     { return 301 /feedback/; }
+    location = /main/                   { return 301 /; }
+    location = /uslug/                  { return 301 /services/; }
+
+    # ------------------------------------------------------------------------
+    # Статика с вечным кэшем (имена файлов содержат хеш)
+    # ------------------------------------------------------------------------
+    location /_astro/ {
+        access_log off;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    location /fonts/ {
+        access_log off;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        types { font/woff2 woff2; }
+        default_type font/woff2;
+        try_files $uri =404;
+    }
+
+    location = /sitemap.xml {
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
+    }
+
+    location = /robots.txt {
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
+    }
+
+    # ------------------------------------------------------------------------
+    # Страницы
+    # ------------------------------------------------------------------------
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+    }
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+}

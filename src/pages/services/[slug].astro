@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, type Category } from '../../data/catalog';
+import { positionsLabel } from '../../lib/plural';
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  productSchema,
+  faqSchema,
+} from '../../lib/schema';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const categoryUrl = `/services/${category.slug}/`;
+const crumbs = [
+  { name: 'Главная', href: '/' },
+  { name: 'Товары', href: '/services/' },
+  { name: category.name, href: categoryUrl },
+];
+
+const index = categories.findIndex((c) => c.slug === category.slug);
+const related = [1, 2, 3].map((offset) => categories[(index + offset) % categories.length]);
+
+const jsonLd = [
+  breadcrumbSchema(crumbs),
+  itemListSchema(
+    `${category.name} — каталог`,
+    category.products.map((p) => ({ name: p.name, url: `${categoryUrl}#${p.id}` })),
+  ),
+  faqSchema(category.faq),
+  ...category.products.map((p) => productSchema(p, category)),
+];
+---
+
+<BaseLayout title={category.title} description={category.description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow={`Каталог · ${positionsLabel(category.products.length)}`}
+    title={category.name}
+    subtitle={category.excerpt}
+    crumbs={crumbs}
+    image={category.image}
+    imageAlt={category.imageAlt}
+    imagePosition={category.imagePosition}
+  >
+    <div class="mt-6 flex flex-wrap gap-2">
+      {
+        category.highlights.map((item) => (
+          <span class="chip border border-white/10 bg-white/[0.06] text-white/85">{item}</span>
+        ))
+      }
+    </div>
+  </PageHero>
+
+  <!-- Навигация по товарам раздела -->
+  <div class="border-b border-line bg-white">
+    <div class="wrap flex items-center gap-3 py-3.5">
+      <span
+        class="hidden shrink-0 font-display text-xs font-semibold uppercase tracking-[0.14em] text-steel md:inline"
+      >
+        Товары раздела:
+      </span>
+      <div class="relative min-w-0 flex-1">
+        <nav aria-label="Товары раздела" class="no-scrollbar flex gap-2 overflow-x-auto pr-10">
+          {
+            category.products.map((product) => (
+              <a
+                href={`#${product.id}`}
+                class="shrink-0 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-coal-2 transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent-dark"
+              >
+                {product.cardTitle ?? product.name}
+              </a>
+            ))
+          }
+        </nav>
+        <span
+          class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent"
+          aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Описание и товары -->
+  <section class="bg-mist py-10 lg:py-14">
+    <div class="wrap">
+      <div class="prose-rw max-w-4xl">
+        {category.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="mt-8 space-y-5 lg:mt-10 lg:space-y-6">
+        {category.products.map((product) => <ProductCard product={product} category={category} />)}
+      </div>
+
+      <div
+        class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-accent/25 bg-accent-soft p-5 sm:flex-row sm:items-center sm:p-6"
+      >
+        <p class="text-sm leading-relaxed text-coal-2 sm:text-base">
+          Нужна другая модификация или изготовление по чертежу? Подберём оборудование под вашу
+          задачу и рассчитаем стоимость.
+        </p>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm shrink-0"
+          data-open-callback
+          data-product={category.name}
+        >
+          <Icon name="send" class="h-4 w-4" />
+          Оставить заявку
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-white py-14 lg:py-20">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Вопрос-ответ</p>
+        <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          Частые вопросы
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-steel">
+          Ответы на вопросы о выборе, характеристиках и заказе оборудования из раздела «{category.shortName}».
+        </p>
+        <button
+          type="button"
+          class="btn btn-ghost mt-6"
+          data-open-callback
+          data-product={`Вопрос по разделу: ${category.name}`}
+        >
+          <Icon name="chat" class="h-4 w-4 text-accent" />
+          Задать свой вопрос
+        </button>
+      </div>
+      <div class="lg:col-span-8">
+        <FaqAccordion items={category.faq} name={`faq-${category.slug}`} />
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO-текст -->
+  <section class="border-t border-line bg-white pb-14 lg:pb-20">
+    <div class="wrap grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Полезно знать</p>
+        <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          {category.seo.title}
+        </h2>
+      </div>
+      <div class="prose-rw lg:col-span-8">
+        {category.seo.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Другие разделы -->
+  <section class="border-t border-line bg-mist py-14 lg:py-20">
+    <div class="wrap">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow">Смотрите также</p>
+          <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+            Другие разделы каталога
+          </h2>
+        </div>
+        <a href="/services/" class="btn btn-ghost btn-sm shrink-0 self-start sm:self-auto">
+          Весь каталог
+          <Icon name="arrow" class="h-4 w-4 text-accent" />
+        </a>
+      </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {related.map((item) => <CategoryCard category={item} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand primaryProduct={category.name} />
+</BaseLayout>

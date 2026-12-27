@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { company, SITE_URL } from '../data/site';
+import { categories, totalProducts } from '../data/catalog';
+import { breadcrumbSchema } from '../lib/schema';
+import { plural } from '../lib/plural';
+import aboutImg from '../assets/images/cover-transport.jpg';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'О компании' }];
+const year = new Date().getFullYear();
+const years = year - company.founded;
+
+const title = `О компании «Желдоркомплект-Екатеринбург» — ${years} ${plural(years, 'год', 'года', 'лет')} на рынке ЖД оборудования`;
+const description = `АО «Желдоркомплект-Екатеринбург» работает на рынке железнодорожного оборудования и инструмента с ${company.founded} года. Офис и склад в Екатеринбурге, изготовление инструмента по чертежу, доставка по всей России.`;
+
+const jsonLd = [
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: title,
+    description,
+    url: `${SITE_URL}/about/`,
+    mainEntity: { '@id': `${SITE_URL}/#organization` },
+  },
+];
+
+const stats = [
+  { value: String(company.founded), label: 'год основания' },
+  { value: String(categories.length), label: 'категорий оборудования' },
+  { value: String(totalProducts), label: plural(totalProducts, 'позиция', 'позиции', 'позиций') + ' в каталоге' },
+  { value: 'РФ', label: 'доставка по всей России' },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="О компании"
+    title="АО «Желдоркомплект-Екатеринбург»"
+    subtitle="Всё для железной дороги! Производим и поставляем путевой инструмент, оборудование и приспособления для строительства, ремонта и текущего содержания железнодорожных путей."
+    crumbs={crumbs}
+    image={aboutImg}
+    imageAlt="Транспортные путевые устройства для перевозки грузов по рельсам"
+  />
+
+  <!-- Цифры -->
+  <section class="border-b border-line bg-white">
+    <div class="wrap grid grid-cols-2 gap-6 py-8 lg:grid-cols-4 lg:py-10">
+      {
+        stats.map((stat) => (
+          <div>
+            <p class="font-display text-3xl font-semibold leading-none text-ink sm:text-4xl">{stat.value}</p>
+            <p class="mt-2 text-xs uppercase tracking-[0.12em] text-steel sm:text-sm sm:tracking-[0.1em]">
+              {stat.label}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Основной текст -->
+  <section class="bg-white py-12 lg:py-16">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="prose-rw lg:col-span-7">
+        <p class="eyebrow">Кто мы</p>
+        <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          Надёжный партнёр для железнодорожных предприятий
+        </h2>
+        <p>
+          Компания АО «Желдоркомплект-Екатеринбург» работает на рынке железнодорожного оборудования и
+          инструмента с {company.founded} года и за это время зарекомендовала себя как надёжный и
+          выгодный партнёр.
+        </p>
+        <p>
+          В нашем ассортименте представлен широкий выбор оборудования и инструмента для
+          строительства, ремонта и текущего содержания железнодорожных путей. Наши менеджеры всегда
+          подскажут оптимальное решение и помогут вам с выбором.
+        </p>
+        <p>
+          Мы принимаем заказы со всей России. Доставка в регионы осуществляется силами транспортных
+          компаний (ТК), доставка до терминалов ТК в Екатеринбурге бесплатная.
+        </p>
+
+        <h2>Что мы предлагаем</h2>
+        <ul>
+          {
+            categories.map((c) => (
+              <li>
+                <a href={`/services/${c.slug}/`} class="font-medium text-ink underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent-dark">
+                  {c.name}
+                </a>{' '}
+                — {c.excerpt.charAt(0).toLowerCase() + c.excerpt.slice(1)}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2>Изготовление по индивидуальному заказу</h2>
+        <p>
+          В разделе ручного путевого инструмента представлена наиболее востребованная продукция. В
+          любой момент мы изготовим кованый инструмент (и другие изделия) массой до 10 кг по вашему
+          техническому заданию или чертежу. Также подберём оборудование под нестандартные условия
+          эксплуатации, тип рельсов и ширину колеи.
+        </p>
+
+        <h2>Доставка и работа с заказами</h2>
+        <p>
+          Оставьте заявку на сайте или позвоните нам — мы уточним требования, проверим наличие на
+          складе, подготовим коммерческое предложение и организуем отгрузку в транспортную компанию.
+          Подробнее — на странице <a href="/dostav/" class="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent-dark">«Доставка»</a>.
+        </p>
+      </div>
+
+      <aside class="space-y-5 lg:col-span-5">
+        <div class="rounded-2xl border border-line bg-mist p-6 sm:p-7">
+          <h2 class="font-display text-sm font-semibold uppercase tracking-[0.16em] text-steel">
+            Руководство
+          </h2>
+          <p class="mt-4 font-display text-xl font-semibold text-ink">{company.director}</p>
+          <p class="mt-1 text-sm text-steel">{company.directorTitle}</p>
+          <blockquote class="mt-5 border-l-2 border-accent pl-4 text-sm italic leading-relaxed text-coal-2">
+            «Мы принимаем заказы со всей России и всегда готовы подобрать оптимальное решение под
+            вашу задачу. С уважением и надеждой на сотрудничество!»
+          </blockquote>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7">
+          <h2 class="font-display text-sm font-semibold uppercase tracking-[0.16em] text-steel">
+            Реквизиты и контакты
+          </h2>
+          <dl class="mt-4 space-y-3.5 text-sm">
+            <div class="flex items-start gap-3">
+              <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <div>
+                <dt class="text-xs uppercase tracking-[0.1em] text-steel">Офис</dt>
+                <dd class="mt-0.5 font-medium text-ink">{company.address.office}</dd>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="factory" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <div>
+                <dt class="text-xs uppercase tracking-[0.1em] text-steel">Склад</dt>
+                <dd class="mt-0.5 font-medium text-ink">{company.address.warehouse}</dd>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <div>
+                <dt class="text-xs uppercase tracking-[0.1em] text-steel">Телефоны</dt>
+                <dd class="mt-0.5 space-y-0.5 font-medium text-ink">
+                  {
+                    company.phones.map((phone) => (
+                      <a href={phone.href} class="block transition-colors hover:text-accent-dark">
+                        {phone.display}
+                      </a>
+                    ))
+                  }
+                </dd>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <div>
+                <dt class="text-xs uppercase tracking-[0.1em] text-steel">E-mail</dt>
+                <dd class="mt-0.5 space-y-0.5 font-medium text-ink">
+                  {
+                    company.emails.map((email) => (
+                      <a href={email.href} class="block transition-colors hover:text-accent-dark">
+                        {email.display}
+                      </a>
+                    ))
+                  }
+                </dd>
+              </div>
+            </div>
+          </dl>
+          <a href="/feedback/" class="btn btn-dark btn-sm mt-6 w-full">
+            Все контакты
+            <Icon name="arrow" class="h-4 w-4 text-accent" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand primaryProduct="О компании" />
+</BaseLayout>

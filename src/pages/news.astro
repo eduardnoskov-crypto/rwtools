@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Новости' }];
+
+const title = 'Новости компании — АО «Желдоркомплект-Екатеринбург»';
+const description =
+  'Новости и анонсы АО «Желдоркомплект-Екатеринбург»: поступления путевого инструмента, новые модели оборудования, условия поставок.';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <PageHero
+    eyebrow="Пресс-центр"
+    title="Новости"
+    subtitle="Здесь мы публикуем новости о поступлении оборудования, новых позициях каталога и условиях поставок."
+    crumbs={crumbs}
+    compact
+  />
+
+  <section class="bg-mist py-14 lg:py-20">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl rounded-3xl border border-line bg-white p-8 text-center shadow-card sm:p-12">
+        <span
+          class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-soft text-accent-dark"
+        >
+          <Icon name="doc" class="h-8 w-8" />
+        </span>
+        <h2 class="mt-6 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          Раздел готовится к публикации
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-steel">
+          Новости компании скоро появятся на сайте. А пока актуальную информацию о наличии
+          оборудования, ценах и сроках поставки вы можете узнать у наших менеджеров.
+        </p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={company.phones[0].href} class="btn btn-primary">
+            <Icon name="phone" class="h-4 w-4" />
+            {company.phones[0].display}
+          </a>
+          <a href="/services/" class="btn btn-ghost">
+            Перейти в каталог
+            <Icon name="arrow" class="h-4 w-4 text-accent" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

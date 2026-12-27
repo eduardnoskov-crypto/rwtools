@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { generalFaq } from '../data/faq';
+import { categories } from '../data/catalog';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вопрос-ответ' }];
+
+const title = 'Вопрос-ответ — заказ, доставка и подбор путевого оборудования | Желдоркомплект';
+const description =
+  'Ответы на частые вопросы о заказе, доставке и подборе железнодорожного путевого инструмента: сроки, оплата, изготовление по чертежу, характеристики оборудования.';
+
+const allFaq = [...generalFaq, ...categories.flatMap((c) => c.faq)];
+const jsonLd = [breadcrumbSchema(crumbs), faqSchema(allFaq)];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Помощь"
+    title="Вопрос-ответ"
+    subtitle="Собрали ответы на вопросы о заказе, доставке, оплате и подборе оборудования. Если не нашли ответ — позвоните нам или оставьте заявку."
+    crumbs={crumbs}
+    compact
+  />
+
+  <section class="bg-white py-12 lg:py-16">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Навигация по странице -->
+      <aside class="hidden lg:col-span-3 lg:block">
+        <nav aria-label="Содержание страницы" class="sticky top-40 space-y-1">
+          <p class="mb-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-steel">
+            На странице
+          </p>
+          <a
+            href="#general"
+            class="block rounded-lg bg-mist px-3.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:text-accent-dark"
+          >
+            Общие вопросы
+          </a>
+          {
+            categories.map((c) => (
+              <a
+                href={`#faq-${c.slug}`}
+                class="block rounded-lg px-3.5 py-2 text-sm text-steel transition-colors hover:bg-mist hover:text-ink"
+              >
+                {c.shortName}
+              </a>
+            ))
+          }
+        </nav>
+      </aside>
+
+      <div class="lg:col-span-9">
+        <div id="faq-general" class="scroll-mt-28 lg:scroll-mt-44">
+          <p class="eyebrow">Общие вопросы</p>
+          <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+            Заказ, доставка и оплата
+          </h2>
+          <div class="mt-6">
+            <FaqAccordion items={generalFaq} name="faq-general" />
+          </div>
+        </div>
+
+        <div class="mt-14 space-y-10">
+          {
+            categories.map((c) => (
+              <div id={`faq-${c.slug}`} class="scroll-mt-28 lg:scroll-mt-44">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                  <h2 class="text-xl font-semibold uppercase leading-tight sm:text-2xl">
+                    Вопросы по разделу «{c.shortName}»
+                  </h2>
+                  <a
+                    href={`/services/${c.slug}/`}
+                    class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark transition-colors hover:text-ink"
+                  >
+                    Перейти в раздел
+                    <Icon name="arrow" class="h-4 w-4" />
+                  </a>
+                </div>
+                <div class="mt-4">
+                  <FaqAccordion items={c.faq} name={`faq-${c.slug}`} openFirst={false} />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div
+          class="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-accent/25 bg-accent-soft p-5 sm:flex-row sm:items-center sm:p-6"
+        >
+          <p class="text-sm leading-relaxed text-coal-2 sm:text-base">
+            Не нашли ответ на свой вопрос? Позвоните или напишите нам — ответим в течение рабочего
+            дня.
+          </p>
+          <button type="button" class="btn btn-primary btn-sm shrink-0" data-open-callback data-product="Вопрос с сайта">
+            <Icon name="send" class="h-4 w-4" />
+            Задать вопрос
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand primaryLabel="Задать вопрос" primaryProduct="Вопрос по оборудованию" />
+</BaseLayout>

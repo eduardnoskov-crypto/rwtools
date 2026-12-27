@@ -1,0 +1,190 @@
+---
+interface Props {
+  /** Уникальный идентификатор формы на странице */
+  id: string;
+  /** Тема заявки (передаётся в скрытом поле) */
+  subject?: string;
+  /** Текст кнопки */
+  submitLabel?: string;
+  /** Показать поле e-mail */
+  showEmail?: boolean;
+  /** Сделать e-mail обязательным */
+  emailRequired?: boolean;
+  /** Показать поле сообщения */
+  showMessage?: boolean;
+  /** Подпись над формой */
+  title?: string;
+  /** Текст под заголовком */
+  note?: string;
+  /** Тёмный фон (CTA-блоки) */
+  dark?: boolean;
+  /** Двухколоночная сетка для полей */
+  columns?: boolean;
+  /** Предзаполненный текст сообщения */
+  messageValue?: string;
+  /** Placeholder сообщения */
+  messagePlaceholder?: string;
+  class?: string;
+}
+
+const {
+  id,
+  subject = 'Заявка с сайта',
+  submitLabel = 'Отправить заявку',
+  showEmail = false,
+  emailRequired = false,
+  showMessage = true,
+  title,
+  note,
+  dark = false,
+  columns = false,
+  messageValue = '',
+  messagePlaceholder = 'Например: нужен домкрат ДГП 12-200, 2 шт., доставка в г. Тюмень',
+  class: className = '',
+} = Astro.props;
+
+const labelClass = dark ? 'mb-1.5 block text-xs font-medium text-white/70' : 'mb-1.5 block text-xs font-medium text-steel';
+const fieldClass = dark ? 'field field-dark' : 'field';
+const errorClass = dark ? 'mt-1.5 hidden text-xs font-medium text-red-300' : 'mt-1.5 hidden text-xs font-medium text-red-600';
+const reqClass = dark ? 'text-accent' : 'text-accent-dark';
+---
+
+<form
+  id={id}
+  class:list={['space-y-4', className]}
+  data-lead-form
+  data-form-id={id}
+  novalidate
+>
+  {
+    (title || note) && (
+      <div>
+        {title && <h3 class="text-xl font-semibold text-ink">{title}</h3>}
+        {note && <p class="mt-1.5 text-sm leading-relaxed text-steel">{note}</p>}
+      </div>
+    )
+  }
+
+  <input type="hidden" name="subject" value={subject} />
+  <!-- Honeypot для защиты от спама -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${id}-website`}>Не заполняйте это поле</label>
+    <input id={`${id}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class:list={[columns ? 'grid gap-4 sm:grid-cols-2' : 'space-y-4']}>
+    <div>
+      <label for={`${id}-name`} class={labelClass}>Ваше имя <span class={reqClass}>*</span></label>
+      <input
+        id={`${id}-name`}
+        name="name"
+        type="text"
+        class={fieldClass}
+        placeholder="Иван Петров"
+        autocomplete="name"
+        required
+        minlength="2"
+        maxlength="80"
+      />
+      <p class={errorClass} data-error-for="name">Укажите имя (не менее 2 символов)</p>
+    </div>
+
+    <div>
+      <label for={`${id}-phone`} class={labelClass}>Телефон <span class={reqClass}>*</span></label>
+      <input
+        id={`${id}-phone`}
+        name="phone"
+        type="tel"
+        class={fieldClass}
+        placeholder="+7 (___) ___-__-__"
+        autocomplete="tel"
+        inputmode="tel"
+        data-phone-mask
+        required
+      />
+      <p class={errorClass} data-error-for="phone">Укажите телефон в формате +7 (999) 123-45-67</p>
+    </div>
+
+    {
+      showEmail && (
+        <div class:list={[columns && 'sm:col-span-2']}>
+          <label for={`${id}-email`} class={labelClass}>
+            E-mail {emailRequired ? <span class={reqClass}>*</span> : <span>(необязательно)</span>}
+          </label>
+          <input
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            class={fieldClass}
+            placeholder="name@company.ru"
+            autocomplete="email"
+            required={emailRequired}
+            maxlength="120"
+          />
+          <p class={errorClass} data-error-for="email">Укажите корректный e-mail</p>
+        </div>
+      )
+    }
+
+    {
+      showMessage && (
+        <div class:list={[columns && 'sm:col-span-2']}>
+          <label for={`${id}-message`} class={labelClass}>
+            Сообщение{' '}
+            {!emailRequired && <span>(необязательно)</span>}
+          </label>
+          <textarea
+            id={`${id}-message`}
+            name="message"
+            rows="3"
+            class={fieldClass}
+            placeholder={messagePlaceholder}
+            maxlength="2000"
+            required={emailRequired && !showEmail ? false : undefined}
+          >{messageValue}</textarea>
+          <p class={errorClass} data-error-for="message">Опишите ваш запрос</p>
+        </div>
+      )
+    }
+  </div>
+
+  <label class:list={['flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed', dark ? 'text-white/60' : 'text-steel']}>
+    <input
+      type="checkbox"
+      name="consent"
+      class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-line accent-[#ff6b00]"
+      required
+    />
+    <span>
+      Даю своё согласие на обработку моих персональных данных в соответствии с
+      <a
+        href="/privacy-policy/"
+        target="_blank"
+        rel="noopener"
+        class:list={['underline underline-offset-2 transition-colors', dark ? 'text-white/80 hover:text-accent' : 'text-ink hover:text-accent-dark']}
+        >политикой конфиденциальности</a
+      >
+      <span class={reqClass}> *</span>
+    </span>
+  </label>
+  <p class={errorClass} data-error-for="consent">Необходимо согласие на обработку персональных данных</p>
+
+  <button type="submit" class="btn btn-primary w-full">
+    {submitLabel}
+  </button>
+
+  <p
+    class:list={['hidden rounded-lg px-4 py-3 text-sm leading-relaxed', dark ? 'bg-white/10 text-white' : 'bg-emerald-50 text-emerald-800']}
+    data-form-success
+    role="status"
+    aria-live="polite"
+  >
+  </p>
+  <p class:list={['hidden rounded-lg px-4 py-3 text-sm leading-relaxed', dark ? 'bg-red-500/15 text-red-200' : 'bg-red-50 text-red-700']} data-form-error role="alert">
+  </p>
+
+  <p class:list={['text-[0.7rem] leading-relaxed', dark ? 'text-white/55' : 'text-steel']}>
+    Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Поля со звёздочкой
+    обязательны.
+  </p>
+</form>

@@ -1,0 +1,43 @@
+---
+---
+
+<div
+  id="cookie-banner"
+  class="fixed inset-x-0 bottom-14 z-40 hidden border-t border-white/10 bg-ink/95 text-white/75 backdrop-blur lg:bottom-0"
+  role="region"
+  aria-label="Уведомление о cookie"
+>
+  <div class="wrap flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-6">
+    <p class="text-xs leading-relaxed sm:text-[0.8rem]">
+      Данный сайт использует файлы cookie и прочие похожие технологии, в том числе обрабатывает ваш
+      IP-адрес для определения региона местоположения. Используя сайт, вы подтверждаете согласие с
+      <a href="/privacy-policy/" class="text-white underline underline-offset-2 hover:text-accent"
+        >политикой конфиденциальности</a
+      > сайта.
+    </p>
+    <button type="button" id="cookie-accept" class="btn btn-primary btn-sm shrink-0">Принять</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'rw_cookie_accepted';
+  const banner = document.getElementById('cookie-banner');
+  const acceptBtn = document.getElementById('cookie-accept');
+
+  try {
+    if (banner && localStorage.getItem(KEY) !== '1') {
+      banner.classList.remove('hidden');
+    }
+  } catch {
+    banner?.classList.remove('hidden');
+  }
+
+  acceptBtn?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(KEY, '1');
+    } catch {
+      /* localStorage может быть недоступен */
+    }
+    banner?.classList.add('hidden');
+  });
+</script>

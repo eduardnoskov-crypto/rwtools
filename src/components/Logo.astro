@@ -1,0 +1,28 @@
+---
+import LocomotiveMark from './LocomotiveMark.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<a href="/" class:list={['group inline-flex items-center gap-2.5 sm:gap-3.5', className]}>
+  <LocomotiveMark
+    class="h-8 w-auto shrink-0 text-white transition-colors duration-300 group-hover:text-accent sm:h-10 lg:h-11"
+  />
+  <span class="hidden h-9 w-px shrink-0 bg-white/15 sm:block" aria-hidden="true"></span>
+  <span class="flex flex-col leading-none">
+    <span
+      class="font-display text-[1.05rem] font-semibold uppercase tracking-[0.04em] text-white min-[360px]:text-[1.15rem] sm:text-[1.4rem]"
+    >
+      Желдоркомплект
+    </span>
+    <span
+      class="mt-1.5 text-[0.58rem] font-medium uppercase tracking-[0.18em] text-white/55 sm:text-[0.66rem] sm:tracking-[0.22em]"
+    >
+      Екатеринбург<span class="hidden sm:inline"> · с 1999 года</span>
+    </span>
+  </span>
+</a>

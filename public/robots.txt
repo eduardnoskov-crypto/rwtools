@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /mycabinet/
+Disallow: /editor/
+Disallow: /basket/
+Disallow: /registration/
+Disallow: /enter/
+Disallow: /sitesearch/
+Disallow: /subscribe/
+Disallow: /passrecovery/
+
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid
+Host: https://rwtools.ru
+Sitemap: https://rwtools.ru/sitemap.xml

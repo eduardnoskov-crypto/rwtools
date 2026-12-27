@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { positionsLabel } from '../lib/plural';
+import type { Category } from '../data/types';
+
+interface Props {
+  category: Category;
+  level?: 'h2' | 'h3';
+  eager?: boolean;
+}
+
+const { category, level = 'h3', eager = false } = Astro.props;
+const Heading = level;
+---
+
+<article
+  class="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover"
+>
+  <a href={`/services/${category.slug}/`} class="flex h-full flex-col">
+    <div class="relative aspect-[16/10] overflow-hidden bg-mist">
+      <Image
+        src={category.image}
+        alt={category.imageAlt}
+        widths={[360, 540, 720]}
+        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw"
+        format="webp"
+        quality={78}
+        loading={eager ? 'eager' : 'lazy'}
+        class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+        style={`object-position: ${category.imagePosition ?? 'center'}`}
+      />
+      <span
+        class="absolute left-4 top-4 inline-flex items-center rounded-full bg-ink/85 px-3 py-1 text-xs font-medium text-white backdrop-blur"
+      >
+        {positionsLabel(category.products.length)}
+      </span>
+    </div>
+
+    <div class="flex flex-1 flex-col p-5 sm:p-6">
+      <Heading
+        class="text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-accent-dark"
+      >
+        {category.name}
+      </Heading>
+      <p class="mt-2.5 text-sm leading-relaxed text-steel">{category.excerpt}</p>
+      <span
+        class="mt-auto inline-flex items-center gap-2 pt-5 font-display text-sm font-semibold uppercase tracking-[0.08em] text-ink transition-colors group-hover:text-accent-dark"
+      >
+        Подробнее
+        <Icon
+          name="arrow"
+          class="h-4 w-4 text-accent transition-transform duration-300 group-hover:translate-x-1"
+        />
+      </span>
+    </div>
+  </a>
+</article>

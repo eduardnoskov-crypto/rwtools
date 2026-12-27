@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+
+export interface CrumbItem {
+  name: string;
+  href?: string;
+}
+
+interface Props {
+  items: CrumbItem[];
+  theme?: 'light' | 'dark';
+}
+
+const { items, theme = 'light' } = Astro.props;
+const isDark = theme === 'dark';
+---
+
+<nav aria-label="Хлебные крошки">
+  <ol
+    class:list={[
+      'flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs sm:text-[0.8125rem]',
+      isDark ? 'text-white/55' : 'text-steel',
+    ]}
+  >
+    {
+      items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="inline-flex items-center gap-1.5">
+            {index > 0 && <Icon name="chevron" class="h-3.5 w-3.5 -rotate-90 opacity-50" />}
+            {item.href && !isLast ? (
+              <a
+                href={item.href}
+                class:list={[
+                  'transition-colors',
+                  isDark ? 'hover:text-white' : 'hover:text-accent-dark',
+                ]}
+              >
+                {item.name}
+              </a>
+            ) : (
+              <span
+                class:list={[isLast && (isDark ? 'text-white/85' : 'text-ink')]}
+                aria-current={isLast ? 'page' : undefined}
+              >
+                {item.name}
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

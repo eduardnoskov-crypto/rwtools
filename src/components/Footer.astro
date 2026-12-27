@@ -1,0 +1,125 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { company } from '../data/site';
+import { categories, totalProducts } from '../data/catalog';
+
+const year = new Date().getFullYear();
+
+const companyLinks = [
+  { label: 'О компании', href: '/about/' },
+  { label: 'Доставка', href: '/dostav/' },
+  { label: 'Вопрос-ответ', href: '/faq/' },
+  { label: 'Отзывы', href: '/reviews/' },
+  { label: 'Новости', href: '/news/' },
+  { label: 'Контакты', href: '/feedback/' },
+];
+---
+
+<footer class="bg-ink text-white/70">
+  <div class="wrap grid gap-10 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
+    <div class="lg:col-span-4">
+      <Logo />
+      <p class="mt-5 max-w-sm text-sm leading-relaxed">
+        Производство и поставка железнодорожного путевого инструмента, оборудования и приспособлений
+        для строительства, ремонта и текущего содержания путей. На рынке с {company.founded} года.
+      </p>
+      <button type="button" class="btn btn-primary btn-sm mt-6" data-open-callback>
+        <Icon name="phone" class="h-4 w-4" />
+        Заказать звонок
+      </button>
+    </div>
+
+    <nav class="lg:col-span-3" aria-label="Каталог">
+      <h2 class="font-display text-sm font-semibold uppercase tracking-[0.16em] text-white">
+        Каталог
+      </h2>
+      <ul class="mt-3 space-y-0.5 text-sm">
+        {
+          categories.map((c) => (
+            <li>
+              <a
+                href={`/services/${c.slug}/`}
+                class="inline-block py-1.5 transition-colors hover:text-accent"
+              >
+                {c.shortName}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/services/"
+            class="inline-block py-1.5 font-semibold text-accent transition-colors hover:text-white"
+          >
+            Все товары ({totalProducts})
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav class="lg:col-span-2" aria-label="Компания">
+      <h2 class="font-display text-sm font-semibold uppercase tracking-[0.16em] text-white">
+        Компания
+      </h2>
+      <ul class="mt-3 space-y-0.5 text-sm">
+        {
+          companyLinks.map((link) => (
+            <li>
+              <a href={link.href} class="inline-block py-1.5 transition-colors hover:text-accent">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class="font-display text-sm font-semibold uppercase tracking-[0.16em] text-white">
+        Контакты
+      </h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        {
+          company.phones.map((phone) => (
+            <li class="flex items-start gap-2.5">
+              <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <a href={phone.href} class="font-medium text-white transition-colors hover:text-accent">
+                {phone.display}
+              </a>
+            </li>
+          ))
+        }
+        <li class="flex items-start gap-2.5">
+          <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+          <a href={company.emails[0].href} class="transition-colors hover:text-accent">
+            {company.emails[0].display}
+          </a>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+          <span>Офис: {company.address.officeShort}</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <Icon name="factory" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+          <span>Склад: {company.address.warehouseShort}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div
+      class="wrap flex flex-col gap-3 py-5 text-xs text-white/60 md:flex-row md:items-center md:justify-between"
+    >
+      <p>© {company.founded}–{year} {company.name}. Все права защищены.</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href="/privacy-policy/" class="transition-colors hover:text-white">
+          Политика конфиденциальности
+        </a>
+        <span class="hidden md:inline text-white/20">|</span>
+        <span>Информация на сайте не является публичной офертой</span>
+      </div>
+    </div>
+  </div>
+</footer>

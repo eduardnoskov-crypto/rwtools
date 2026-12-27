@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Отзывы' }];
+
+const title = 'Отзывы клиентов — АО «Желдоркомплект-Екатеринбург»';
+const description =
+  'Отзывы клиентов о сотрудничестве с АО «Желдоркомплект-Екатеринбург»: поставка путевого инструмента и оборудования для железнодорожных предприятий. Оставьте свой отзыв.';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <PageHero
+    eyebrow="Мнения клиентов"
+    title="Отзывы"
+    subtitle="Мы дорожим репутацией и внимательно относимся к обратной связи от предприятий железнодорожной отрасли."
+    crumbs={crumbs}
+    compact
+  />
+
+  <section class="bg-mist py-14 lg:py-20">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl rounded-3xl border border-line bg-white p-8 text-center shadow-card sm:p-12">
+        <span
+          class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-soft text-accent-dark"
+        >
+          <Icon name="chat" class="h-8 w-8" />
+        </span>
+        <h2 class="mt-6 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          Отзывы скоро появятся
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-steel">
+          На сайте пока нет опубликованных отзывов. Если вы уже работали с нами — расскажите о
+          сотрудничестве: качестве оборудования, сроках поставки и работе менеджеров. Ваш отзыв
+          поможет другим клиентам сделать выбор.
+        </p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-callback
+            data-product="Отзыв о компании"
+          >
+            <Icon name="send" class="h-4 w-4" />
+            Оставить отзыв
+          </button>
+          <a href="/services/" class="btn btn-ghost">
+            Перейти в каталог
+            <Icon name="arrow" class="h-4 w-4 text-accent" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

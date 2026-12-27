@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { company, SITE_URL } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Контакты' }];
+
+const title = 'Контакты АО «Желдоркомплект-Екатеринбург» — телефоны, адрес офиса и склада';
+const description =
+  'Контакты: г. Екатеринбург, ул. Таганская, 55А, офис 302; склад — ул. Полевая, 78. Телефоны: +7 (343) 228-34-51 (52, 53, 54, 55), +7 904 988-50-81, +7 922 213-84-75. E-mail: rwp@rwtools.ru.';
+
+const jsonLd = [
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: title,
+    description,
+    url: `${SITE_URL}/feedback/`,
+    mainEntity: { '@id': `${SITE_URL}/#organization` },
+  },
+];
+
+const mapOffice = `https://yandex.ru/maps/?text=${encodeURIComponent('Екатеринбург, улица Таганская, 55А')}`;
+const mapWarehouse = `https://yandex.ru/maps/?text=${encodeURIComponent('Екатеринбург, улица Полевая, 78')}`;
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Свяжитесь с нами"
+    title="Контакты"
+    subtitle="Позвоните, напишите на почту или оставьте заявку в форме — мы перезвоним в течение рабочего дня и ответим на все вопросы."
+    crumbs={crumbs}
+    compact
+  />
+
+  <section class="bg-mist py-12 lg:py-16">
+    <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="space-y-5 lg:col-span-7">
+        <!-- Офис и склад -->
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-white p-6 shadow-card">
+            <span
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-dark"
+            >
+              <Icon name="pin" class="h-5 w-5" />
+            </span>
+            <h2 class="mt-4 font-display text-sm font-semibold uppercase tracking-[0.14em] text-steel">
+              Офис
+            </h2>
+            <p class="mt-2 text-base font-medium leading-relaxed text-ink">
+              {company.address.office}
+            </p>
+            <a
+              href={mapOffice}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark transition-colors hover:text-ink"
+            >
+              Открыть на карте
+              <Icon name="arrow-up-right" class="h-4 w-4" />
+            </a>
+          </div>
+
+          <div class="rounded-2xl border border-line bg-white p-6 shadow-card">
+            <span
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-dark"
+            >
+              <Icon name="factory" class="h-5 w-5" />
+            </span>
+            <h2 class="mt-4 font-display text-sm font-semibold uppercase tracking-[0.14em] text-steel">
+              Склад
+            </h2>
+            <p class="mt-2 text-base font-medium leading-relaxed text-ink">
+              {company.address.warehouse}
+            </p>
+            <a
+              href={mapWarehouse}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark transition-colors hover:text-ink"
+            >
+              Открыть на карте
+              <Icon name="arrow-up-right" class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Телефоны -->
+        <div class="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7">
+          <div class="flex items-center gap-3">
+            <span
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-dark"
+            >
+              <Icon name="phone" class="h-5 w-5" />
+            </span>
+            <h2 class="font-display text-lg font-semibold uppercase tracking-wide text-ink">
+              Телефоны
+            </h2>
+          </div>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+            {
+              company.phones.map((phone) => (
+                <li>
+                  <p class="text-xs uppercase tracking-[0.1em] text-steel">{phone.label}</p>
+                  <a
+                    href={phone.href}
+                    class="mt-1 block font-display text-lg font-semibold tracking-wide text-ink transition-colors hover:text-accent-dark"
+                  >
+                    {phone.display}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-4 text-sm leading-relaxed text-steel">
+            Многоканальный телефон приёмной: +7 (343) 228-34-51, добавочные 52, 53, 54, 55.
+          </p>
+        </div>
+
+        <!-- E-mail -->
+        <div class="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7">
+          <div class="flex items-center gap-3">
+            <span
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-dark"
+            >
+              <Icon name="mail" class="h-5 w-5" />
+            </span>
+            <h2 class="font-display text-lg font-semibold uppercase tracking-wide text-ink">
+              E-mail
+            </h2>
+          </div>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+            {
+              company.emails.map((email) => (
+                <li>
+                  <p class="text-xs uppercase tracking-[0.1em] text-steel">{email.label}</p>
+                  <a
+                    href={email.href}
+                    class="mt-1 block font-medium text-ink transition-colors hover:text-accent-dark"
+                  >
+                    {email.display}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Форма -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8 lg:sticky lg:top-40">
+          <LeadForm
+            id="contacts-form"
+            subject="Сообщение со страницы контактов"
+            title="Напишите нам"
+            note="Заполните форму — менеджер свяжется с вами в течение рабочего дня."
+            submitLabel="Отправить сообщение"
+            showEmail={true}
+            emailRequired={true}
+            columns={false}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

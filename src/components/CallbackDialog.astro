@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import LeadForm from './LeadForm.astro';
+---
+
+<dialog id="callback-dialog" class="rw-dialog" aria-labelledby="callback-dialog-title">
+  <div class="relative p-6 sm:p-8">
+    <button
+      type="button"
+      class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-steel transition-colors hover:bg-mist hover:text-ink"
+      data-close-dialog
+      aria-label="Закрыть окно"
+    >
+      <Icon name="close" class="h-5 w-5" />
+    </button>
+
+    <p class="eyebrow">Обратный звонок</p>
+    <h2 id="callback-dialog-title" class="mt-3 text-2xl font-semibold sm:text-3xl">
+      Заказать звонок
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-steel">
+      Оставьте контакты — перезвоним в течение рабочего дня, подберём оборудование и ответим на
+      вопросы.
+    </p>
+
+    <p
+      id="callback-dialog-subject"
+      class="mt-4 hidden rounded-lg border border-accent/20 bg-accent-soft px-3.5 py-2.5 text-sm text-accent-dark"
+      data-dialog-subject
+    >
+    </p>
+
+    <div class="mt-5">
+      <LeadForm
+        id="callback-form"
+        subject="Обратный звонок"
+        submitLabel="Жду звонка"
+        showEmail={false}
+        showMessage={true}
+        messagePlaceholder="Комментарий: какое оборудование интересует, объём, город доставки"
+      />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('callback-dialog') as HTMLDialogElement | null;
+  const subjectBox = document.querySelector<HTMLElement>('[data-dialog-subject]');
+  const subjectInput = document.querySelector<HTMLInputElement>('#callback-form input[name="subject"]');
+
+  function openDialog(context?: string) {
+    if (!dialog) return;
+    if (subjectInput) {
+      subjectInput.value = context ? `Заявка: ${context}` : 'Обратный звонок';
+    }
+    if (subjectBox) {
+      if (context) {
+        subjectBox.textContent = `Запрос по позиции: ${context}`;
+        subjectBox.classList.remove('hidden');
+      } else {
+        subjectBox.textContent = '';
+        subjectBox.classList.add('hidden');
+      }
+    }
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+
+    const opener = target.closest<HTMLElement>('[data-open-callback]');
+    if (opener) {
+      openDialog(opener.dataset.product || undefined);
+      return;
+    }
+
+    const closer = target.closest<HTMLElement>('[data-close-dialog]');
+    if (closer) {
+      dialog?.close();
+    }
+  });
+
+  // Закрытие по клику на подложку
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

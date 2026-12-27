@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import privacyHtml from '../data/privacy-policy.html?raw';
+import { company } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Политика конфиденциальности' }];
+const title = 'Политика конфиденциальности — АО «Желдоркомплект-Екатеринбург»';
+const description =
+  'Политика конфиденциальности и обработки персональных данных пользователей сайта rwtools.ru: цели сбора, условия хранения и защиты информации, права сторон.';
+
+const jsonLd = [breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Документы"
+    title="Политика конфиденциальности"
+    subtitle="Настоящая Политика конфиденциальности действует в отношении всей информации, которую сайт rwtools.ru может получить о пользователе во время просмотра сайта."
+    crumbs={crumbs}
+    compact
+  />
+
+  <section class="bg-white py-12 lg:py-16">
+    <div class="wrap">
+      <div class="prose-rw max-w-4xl" set:html={privacyHtml} />
+
+      <div class="mt-10 max-w-4xl rounded-2xl border border-line bg-mist p-6 sm:p-7">
+        <div class="flex items-start gap-4">
+          <span
+            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-dark"
+          >
+            <Icon name="mail" class="h-5 w-5" />
+          </span>
+          <div>
+            <h2 class="font-display text-lg font-semibold uppercase tracking-wide text-ink">
+              Вопросы по обработке персональных данных
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-steel">
+              По всем вопросам, связанным с обработкой персональных данных, обращайтесь по адресу
+              <a href={company.emails[0].href} class="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent-dark">{company.emails[0].display}</a>
+              или по телефону
+              <a href={company.phones[0].href} class="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent-dark">{company.phones[0].display}</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

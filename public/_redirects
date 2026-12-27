@@ -1,0 +1,15 @@
+# 301-редиректы со старых дублей и неиспользуемых разделов сайта rwtools.ru.
+# Формат поддерживается Netlify, Cloudflare Pages, Vercel (с оговорками).
+# Для nginx используйте deploy/nginx.rwtools.conf.example.
+
+/about/novosti/            /news/       301
+/about/otzyvy/             /reviews/    301
+/about/vopros-otvet/       /faq/        301
+/kompani/                  /about/      301
+/kompani/novost/           /news/       301
+/kompani/voprosot/         /faq/        301
+/kontakt/                  /feedback/   301
+/kontakt/mestopolozheni/   /feedback/   301
+/kontakt/vinternete/       /feedback/   301
+/main/                     /           301
+/uslug/                    /services/   301

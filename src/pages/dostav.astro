@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site';
+import { deliverySteps } from '../data/faq';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Доставка' }];
+
+const title = 'Доставка и оплата — Желдоркомплект-Екатеринбург';
+const description =
+  'Доставка путевого инструмента и оборудования по всей России силами транспортных компаний. Доставка до терминалов ТК в Екатеринбурге бесплатная. Склад: г. Екатеринбург, ул. Полевая, 78.';
+
+const deliveryFaq = [
+  {
+    q: 'Сколько стоит доставка до транспортной компании в Екатеринбурге?',
+    a: 'Доставка до терминалов транспортных компаний в Екатеринбурге — бесплатная. Стоимость перевозки в ваш город рассчитывается по тарифам выбранной транспортной компании.',
+  },
+  {
+    q: 'Можно ли забрать заказ со склада самостоятельно?',
+    a: 'Да, самовывоз осуществляется со склада по адресу: г. Екатеринбург, ул. Полевая, 78. Порядок и время получения согласуйте с менеджером при оформлении заказа.',
+  },
+  {
+    q: 'Как оплатить заказ?',
+    a: 'Условия оплаты зависят от объёма и формы поставки. Менеджер подготовит коммерческое предложение и сообщит порядок расчётов при оформлении заказа.',
+  },
+  {
+    q: 'Как перевозятся крупногабаритные грузы?',
+    a: 'Краны, тележки, рельсорезные станки и другое тяжёлое оборудование отгружаются в транспортные компании с учётом габаритов и массы. Способ упаковки и перевозки согласуйте с менеджером.',
+  },
+];
+
+const jsonLd = [breadcrumbSchema(crumbs), faqSchema(deliveryFaq)];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Покупателям"
+    title="Доставка и оплата"
+    subtitle="Принимаем заказы со всей России. Доставка в регионы осуществляется силами транспортных компаний, доставка до терминалов ТК в Екатеринбурге — бесплатная."
+    crumbs={crumbs}
+    compact
+  />
+
+  <!-- Шаги -->
+  <section class="bg-white py-12 lg:py-16">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Порядок работы</p>
+        <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          От заявки до получения груза
+        </h2>
+      </div>
+      <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliverySteps.map((step, i) => (
+            <li class="relative rounded-2xl border border-line bg-white p-6 shadow-card">
+              <span class="font-display text-4xl font-semibold leading-none text-accent-dark">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-4 text-lg font-semibold text-ink">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-steel">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Условия -->
+  <section class="border-y border-line bg-mist py-12 lg:py-16">
+    <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">Условия доставки</p>
+        <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          Как мы отправляем оборудование
+        </h2>
+        <ul class="mt-6 space-y-4">
+          {
+            [
+              {
+                title: 'Отгрузка со склада в Екатеринбурге',
+                text: `Склад находится по адресу: ${company.address.warehouseShort}. Отгрузка производится после согласования заказа и наличия позиции.`,
+              },
+              {
+                title: 'Бесплатно до терминалов ТК в Екатеринбурге',
+                text: 'Доставляем заказ до терминала выбранной транспортной компании в Екатеринбурге без дополнительной платы.',
+              },
+              {
+                title: 'Доставка в регионы России',
+                text: 'Перевозка в ваш город осуществляется силами транспортных компаний по их тарифам. Мы передаём груз перевозчику и сообщаем номер накладной.',
+              },
+              {
+                title: 'Самовывоз',
+                text: 'Вы можете забрать заказ самостоятельно со склада на ул. Полевой, 78 — время получения согласуйте с менеджером.',
+              },
+            ].map((item) => (
+              <li class="flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+                <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-dark">
+                  <Icon name="check" class="h-4 w-4" />
+                </span>
+                <div>
+                  <h3 class="font-display text-lg font-semibold leading-snug text-ink">{item.title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-steel">{item.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-ink p-6 text-white sm:p-8">
+          <p class="eyebrow">Оплата</p>
+          <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight text-white">
+            Условия расчётов
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-white/65">
+            Стоимость оборудования и порядок оплаты зависят от модификации, комплектации, объёма
+            заказа и условий поставки. Цены на сайте не публикуются — мы готовим индивидуальное
+            коммерческое предложение по вашей заявке.
+          </p>
+          <ul class="mt-5 space-y-3 text-sm text-white/80">
+            {
+              [
+                'Уточните позиции и количество — подберём модификацию',
+                'Получите коммерческое предложение с ценой и сроками',
+                'Согласуйте условия оплаты и способ доставки с менеджером',
+              ].map((line) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <span>{line}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <button type="button" class="btn btn-primary mt-7 w-full" data-open-callback data-product="Запрос условий доставки и оплаты">
+            <Icon name="send" class="h-4 w-4" />
+            Запросить условия
+          </button>
+          <p class="mt-4 text-xs leading-relaxed text-white/60">
+            Или позвоните: {company.phones[0].display} (доб. 52, 53, 54, 55)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-white py-12 lg:py-16">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Вопрос-ответ</p>
+        <h2 class="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+          Вопросы о доставке
+        </h2>
+      </div>
+      <div class="lg:col-span-8">
+        <FaqAccordion items={deliveryFaq} name="faq-dostav" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Нужно рассчитать доставку?"
+    text="Сообщите город и состав заказа — подберём оборудование, уточним наличие и организуем отгрузку в транспортную компанию."
+    primaryLabel="Запросить расчёт"
+    primaryProduct="Расчёт доставки"
+  />
+</BaseLayout>
