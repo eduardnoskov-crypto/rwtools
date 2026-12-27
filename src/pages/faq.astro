@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import { generalFaq } from '../data/faq';
 import { categories } from '../data/catalog';
 import { breadcrumbSchema, faqSchema } from '../lib/schema';
+import { url } from '../lib/url';
 
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вопрос-ответ' }];
 
@@ -74,7 +75,7 @@ const jsonLd = [breadcrumbSchema(crumbs), faqSchema(allFaq)];
                     Вопросы по разделу «{c.shortName}»
                   </h2>
                   <a
-                    href={`/services/${c.slug}/`}
+                    href={url(`/services/${c.slug}/`)}
                     class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark transition-colors hover:text-ink"
                   >
                     Перейти в раздел

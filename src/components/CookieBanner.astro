@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 ---
 
 <div
@@ -11,7 +12,7 @@
     <p class="text-xs leading-relaxed sm:text-[0.8rem]">
       Данный сайт использует файлы cookie и прочие похожие технологии, в том числе обрабатывает ваш
       IP-адрес для определения региона местоположения. Используя сайт, вы подтверждаете согласие с
-      <a href="/privacy-policy/" class="text-white underline underline-offset-2 hover:text-accent"
+      <a href={url('/privacy-policy/')} class="text-white underline underline-offset-2 hover:text-accent"
         >политикой конфиденциальности</a
       > сайта.
     </p>

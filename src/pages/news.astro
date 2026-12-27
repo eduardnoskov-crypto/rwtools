@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { company } from '../data/site';
+import { url } from '../lib/url';
 
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Новости' }];
 
@@ -40,7 +41,7 @@ const description =
             <Icon name="phone" class="h-4 w-4" />
             {company.phones[0].display}
           </a>
-          <a href="/services/" class="btn btn-ghost">
+          <a href={url('/services/')} class="btn btn-ghost">
             Перейти в каталог
             <Icon name="arrow" class="h-4 w-4 text-accent" />
           </a>

@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
-import { company, SITE_URL } from '../data/site';
+import { company } from '../data/site';
 import { breadcrumbSchema } from '../lib/schema';
+import { absUrl } from '../lib/url';
 
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Контакты' }];
 
@@ -19,8 +20,8 @@ const jsonLd = [
     '@type': 'ContactPage',
     name: title,
     description,
-    url: `${SITE_URL}/feedback/`,
-    mainEntity: { '@id': `${SITE_URL}/#organization` },
+    url: absUrl('/feedback/'),
+    mainEntity: { '@id': absUrl('/#organization') },
   },
 ];
 

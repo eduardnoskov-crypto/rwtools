@@ -8,6 +8,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import { categories, type Category } from '../../data/catalog';
 import { positionsLabel } from '../../lib/plural';
+import { url } from '../../lib/url';
 import {
   breadcrumbSchema,
   itemListSchema,
@@ -178,7 +179,7 @@ const jsonLd = [
             Другие разделы каталога
           </h2>
         </div>
-        <a href="/services/" class="btn btn-ghost btn-sm shrink-0 self-start sm:self-auto">
+        <a href={url('/services/')} class="btn btn-ghost btn-sm shrink-0 self-start sm:self-auto">
           Весь каталог
           <Icon name="arrow" class="h-4 w-4 text-accent" />
         </a>

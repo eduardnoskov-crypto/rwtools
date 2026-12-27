@@ -1,8 +1,9 @@
-import { SITE_URL, company } from '../data/site';
+import { company } from '../data/site';
 import type { Category, FaqItem, Product } from '../data/types';
+import { absUrl } from './url';
 
-const ORG_ID = `${SITE_URL}/#organization`;
-const SITE_ID = `${SITE_URL}/#website`;
+const ORG_ID = absUrl('/#organization');
+const SITE_ID = absUrl('/#website');
 
 export function organizationSchema() {
   return {
@@ -11,9 +12,9 @@ export function organizationSchema() {
     '@id': ORG_ID,
     name: company.name,
     legalName: company.legalName,
-    url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/apple-touch-icon.png`,
-    image: `${SITE_URL}/og-cover.jpg`,
+    url: absUrl('/'),
+    logo: absUrl('/apple-touch-icon.png'),
+    image: absUrl('/og-cover.jpg'),
     description: company.description,
     foundingDate: String(company.founded),
     email: company.emails[0].display,
@@ -49,10 +50,10 @@ export function localBusinessSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#localbusiness`,
+    '@id': absUrl('/#localbusiness'),
     name: company.name,
-    image: `${SITE_URL}/og-cover.jpg`,
-    url: `${SITE_URL}/`,
+    image: absUrl('/og-cover.jpg'),
+    url: absUrl('/'),
     telephone: '+7-343-228-34-51',
     email: company.emails[0].display,
     parentOrganization: { '@id': ORG_ID },
@@ -73,7 +74,7 @@ export function websiteSchema() {
     '@type': 'WebSite',
     '@id': SITE_ID,
     name: company.name,
-    url: `${SITE_URL}/`,
+    url: absUrl('/'),
     inLanguage: 'ru-RU',
     publisher: { '@id': ORG_ID },
   };
@@ -92,7 +93,7 @@ export function breadcrumbSchema(items: Crumb[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: new URL(item.href, SITE_URL).href,
+      item: absUrl(item.href),
     })),
   };
 }
@@ -107,13 +108,13 @@ export function itemListSchema(name: string, items: { name: string; url: string 
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      url: new URL(item.url, SITE_URL).href,
+      url: absUrl(item.url),
     })),
   };
 }
 
 export function productSchema(product: Product, category: Category) {
-  const url = new URL(`/services/${category.slug}/#${product.id}`, SITE_URL).href;
+  const url = absUrl(`/services/${category.slug}/#${product.id}`);
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -124,7 +125,7 @@ export function productSchema(product: Product, category: Category) {
   };
 
   if (product.image) {
-    data.image = new URL(product.image.src, SITE_URL).href;
+    data.image = absUrl(product.image.src);
   }
 
   if (product.models?.length) {

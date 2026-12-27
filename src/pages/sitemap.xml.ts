@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { categories } from '../data/catalog';
-import { SITE_URL } from '../data/site';
+import { absUrl } from '../lib/url';
 
 export const GET: APIRoute = () => {
   const lastmod = new Date().toISOString().slice(0, 10);
@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
   const urls = pages
     .map(
       (page) => `  <url>
-    <loc>${SITE_URL}${page.path}</loc>
+    <loc>${absUrl(page.path)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>

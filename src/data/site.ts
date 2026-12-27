@@ -1,4 +1,5 @@
-export const SITE_URL = 'https://rwtools.ru';
+// Домен берётся из `site` в astro.config.mjs (переопределяется через SITE_URL при сборке).
+export const SITE_URL = (import.meta.env.SITE || 'https://rwtools.ru').replace(/\/+$/, '');
 
 export const company = {
   name: 'АО «Желдоркомплект-Екатеринбург»',

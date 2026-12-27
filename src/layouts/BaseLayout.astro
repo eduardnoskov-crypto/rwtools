@@ -8,6 +8,7 @@ import CallbackDialog from '../components/CallbackDialog.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import MobileCtaBar from '../components/MobileCtaBar.astro';
 import { organizationSchema, localBusinessSchema, websiteSchema } from '../lib/schema';
+import { url } from '../lib/url';
 
 interface Props {
   title: string;
@@ -29,26 +30,38 @@ const schema = [organizationSchema(), localBusinessSchema(), websiteSchema(), ..
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link
       rel="preload"
-      href="/fonts/inter-cyrillic.woff2"
+      href={url('/fonts/inter-cyrillic.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="preload"
-      href="/fonts/oswald-cyrillic.woff2"
+      href={url('/fonts/inter-latin.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href={url('/fonts/oswald-cyrillic.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={url('/fonts/oswald-latin.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <Seo title={title} description={description} jsonLd={schema} noindex={noindex} type={ogType} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+    <link rel="sitemap" type="application/xml" href={url('/sitemap.xml')} />
 
     <!--
       Счётчики аналитики (Яндекс.Метрика, Google Analytics 4) подключаются здесь.

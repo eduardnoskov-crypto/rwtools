@@ -35,6 +35,7 @@ npm run assets     # перегенерировать OG-обложку и PNG-�
 │  └─ _redirects             # 301-редиректы для Netlify / Cloudflare Pages
 ├─ scripts/generate-assets.mjs  # генерация og-cover.jpg и PNG-иконок (sharp)
 ├─ deploy/nginx.rwtools.conf.example  # пример конфигурации nginx (HTTPS, кэш, 301)
+├─ .github/workflows/deploy.yml       # автосборка и публикация демо на GitHub Pages
 ├─ src/
 │  ├─ assets/images/         # фотографии товаров и обложки категорий (оптимизируются Astro)
 │  ├─ components/            # Header, Footer, PageHero, ProductCard, SpecTable, LeadForm, FAQ и др.
@@ -47,6 +48,7 @@ npm run assets     # перегенерировать OG-обложку и PNG-�
 │  ├─ layouts/BaseLayout.astro
 │  ├─ lib/schema.ts          # JSON-LD: Organization, LocalBusiness, Product, FAQPage, BreadcrumbList…
 │  ├─ lib/plural.ts          # русская плюрализация («2 позиции», «5 позиций»)
+│  ├─ lib/url.ts             # ссылки с учётом базового пути (base) для подкаталогов
 │  ├─ pages/                 # страницы (см. ниже)
 │  ├─ scripts/forms.ts       # валидация, маска телефона, отправка заявок (заглушка)
 │  └─ styles/global.css      # дизайн-система: цвета, шрифты, кнопки, поля, prose
@@ -186,6 +188,30 @@ npm run assets     # перегенерировать OG-обложку и PNG-�
 5. Проверьте `https://rwtools.ru/sitemap.xml` и `https://rwtools.ru/robots.txt`, отправьте
    sitemap в Яндекс.Вебмастер и Google Search Console.
 6. Подключите обработчик форм (`src/scripts/forms.ts`) и счётчики аналитики.
+
+### Демо на GitHub Pages
+
+Публичная демо-версия автоматически собирается и публикуется на GitHub Pages при каждом пуше
+в ветку `main` (workflow `.github/workflows/deploy.yml`):
+
+**https://eduardnoskov-crypto.github.io/rwtools/**
+
+Демо размещается в подкаталоге `/rwtools/`, поэтому сборка для GitHub Pages выполняется с
+переменными окружения:
+
+```bash
+SITE_URL=https://eduardnoskov-crypto.github.io BASE_PATH=/rwtools npm run build
+```
+
+`astro.config.mjs` подставляет `site` и `base` из `SITE_URL` и `BASE_PATH`; все внутренние
+ссылки, ассеты, canonical, Open Graph, JSON-LD и `sitemap.xml` строятся с учётом базового пути
+(`src/lib/url.ts`). По умолчанию (без переменных) собирается основной сайт для
+`https://rwtools.ru/` с корневым `base = '/'` — для продакшена достаточно обычного
+`npm run build`.
+
+> Демо на GitHub Pages — это копия для просмотра и согласования. В продакшене сайт собирается
+> без `SITE_URL`/`BASE_PATH` и выкладывается на `rwtools.ru` (canonical, sitemap и редиректы
+> при этом указывают на основной домен).
 
 ### Кэширование
 

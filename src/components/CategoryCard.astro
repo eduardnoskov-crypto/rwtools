@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { positionsLabel } from '../lib/plural';
+import { url } from '../lib/url';
 import type { Category } from '../data/types';
 
 interface Props {
@@ -17,7 +18,7 @@ const Heading = level;
 <article
   class="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover"
 >
-  <a href={`/services/${category.slug}/`} class="flex h-full flex-col">
+  <a href={url(`/services/${category.slug}/`)} class="flex h-full flex-col">
     <div class="relative aspect-[16/10] overflow-hidden bg-mist">
       <Image
         src={category.image}

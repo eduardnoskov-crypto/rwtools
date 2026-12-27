@@ -3,10 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { company, SITE_URL } from '../data/site';
+import { company } from '../data/site';
 import { categories, totalProducts } from '../data/catalog';
 import { breadcrumbSchema } from '../lib/schema';
 import { plural } from '../lib/plural';
+import { absUrl, url } from '../lib/url';
 import aboutImg from '../assets/images/cover-transport.jpg';
 
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'О компании' }];
@@ -23,8 +24,8 @@ const jsonLd = [
     '@type': 'AboutPage',
     name: title,
     description,
-    url: `${SITE_URL}/about/`,
-    mainEntity: { '@id': `${SITE_URL}/#organization` },
+    url: absUrl('/about/'),
+    mainEntity: { '@id': absUrl('/#organization') },
   },
 ];
 
@@ -90,7 +91,7 @@ const stats = [
           {
             categories.map((c) => (
               <li>
-                <a href={`/services/${c.slug}/`} class="font-medium text-ink underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent-dark">
+                <a href={url(`/services/${c.slug}/`)} class="font-medium text-ink underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent-dark">
                   {c.name}
                 </a>{' '}
                 — {c.excerpt.charAt(0).toLowerCase() + c.excerpt.slice(1)}
@@ -111,7 +112,7 @@ const stats = [
         <p>
           Оставьте заявку на сайте или позвоните нам — мы уточним требования, проверим наличие на
           складе, подготовим коммерческое предложение и организуем отгрузку в транспортную компанию.
-          Подробнее — на странице <a href="/dostav/" class="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent-dark">«Доставка»</a>.
+          Подробнее — на странице <a href={url('/dostav/')} class="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent-dark">«Доставка»</a>.
         </p>
       </div>
 
@@ -178,7 +179,7 @@ const stats = [
               </div>
             </div>
           </dl>
-          <a href="/feedback/" class="btn btn-dark btn-sm mt-6 w-full">
+          <a href={url('/feedback/')} class="btn btn-dark btn-sm mt-6 w-full">
             Все контакты
             <Icon name="arrow" class="h-4 w-4 text-accent" />
           </a>

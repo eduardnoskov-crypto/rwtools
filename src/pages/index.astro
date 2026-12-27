@@ -10,6 +10,7 @@ import { company } from '../data/site';
 import { generalFaq, deliverySteps } from '../data/faq';
 import { itemListSchema, faqSchema } from '../lib/schema';
 import { plural } from '../lib/plural';
+import { url } from '../lib/url';
 import heroImg from '../assets/images/hero-railworker.jpg';
 import aboutImg from '../assets/images/cover-transport.jpg';
 
@@ -136,7 +137,7 @@ const advantages = [
         </p>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/services/" class="btn btn-primary">
+          <a href={url('/services/')} class="btn btn-primary">
             Смотреть каталог
             <Icon name="arrow" class="h-4 w-4" />
           </a>
@@ -217,7 +218,7 @@ const advantages = [
             бензогайковертов, рельсорезных станков и электроагрегатов.
           </p>
         </div>
-        <a href="/services/" class="btn btn-dark shrink-0 self-start lg:self-auto">
+        <a href={url('/services/')} class="btn btn-dark shrink-0 self-start lg:self-auto">
           Все товары
           <Icon name="arrow" class="h-4 w-4 text-accent" />
         </a>
@@ -294,11 +295,11 @@ const advantages = [
         </ul>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/about/" class="btn btn-dark">
+          <a href={url('/about/')} class="btn btn-dark">
             Подробнее о компании
             <Icon name="arrow" class="h-4 w-4 text-accent" />
           </a>
-          <a href="/dostav/" class="btn btn-ghost">Доставка и оплата</a>
+          <a href={url('/dostav/')} class="btn btn-ghost">Доставка и оплата</a>
         </div>
       </div>
     </div>
@@ -346,7 +347,7 @@ const advantages = [
           Собрали ответы на вопросы, которые чаще всего задают наши клиенты. Не нашли ответ —
           позвоните или напишите нам.
         </p>
-        <a href="/faq/" class="btn btn-ghost mt-6">
+        <a href={url('/faq/')} class="btn btn-ghost mt-6">
           Все вопросы и ответы
           <Icon name="arrow" class="h-4 w-4 text-accent" />
         </a>
